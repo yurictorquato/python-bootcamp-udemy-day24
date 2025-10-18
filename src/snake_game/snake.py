@@ -1,6 +1,5 @@
 from turtle import Turtle
 
-
 STARTING_POSITIONS = [(0, 0), (-20, 0), (-40, 0)]
 
 MOVE_DISTANCE = 20
@@ -13,15 +12,13 @@ RIGHT = 0
 
 class Snake:
     def __init__(self) -> None:
-        self.segments = []
+        self.segments: list[Turtle] = []
         self.make_snake()
-        self.head = self.segments[0]
+        self.head: Turtle = self.segments[0]
 
-    
     def make_snake(self) -> None:
         for position in STARTING_POSITIONS:
             self.add_segment(position)
-
 
     def add_segment(self, position) -> None:
         snake = Turtle(shape="square")
@@ -32,10 +29,16 @@ class Snake:
 
         self.segments.append(snake)
 
-
     def extend(self) -> None:
         self.add_segment(self.segments[-1].position())
-    
+
+    def reset(self) -> None:
+        for segment in self.segments:
+            segment.teleport(1_000, 1_000)
+
+        self.segments.clear()
+        self.make_snake()
+        self.head = self.segments[0]
 
     def move(self) -> None:
         for segment in range((len(self.segments) - 1), 0, -1):
@@ -46,21 +49,17 @@ class Snake:
 
         self.head.forward(MOVE_DISTANCE)
 
-
     def up(self) -> None:
         if self.head.heading() != DOWN:
             self.head.setheading(UP)
-
 
     def down(self) -> None:
         if self.head.heading() != UP:
             self.head.setheading(DOWN)
 
-
     def left(self) -> None:
         if self.head.heading() != RIGHT:
             self.head.setheading(LEFT)
-
 
     def right(self) -> None:
         if self.head.heading() != LEFT:
