@@ -5,7 +5,7 @@ from snake import Snake
 from time import sleep
 
 
-def main():
+def main() -> None:
     screen = Screen()
 
     screen.setup(width=600, height=600)
@@ -25,7 +25,6 @@ def main():
 
     game_is_on = True
     while game_is_on:
-
         sleep(0.1)
 
         snake.move()
@@ -38,7 +37,8 @@ def main():
 
         # Detect collision with wall
         if (snake.head.xcor() > 290 or snake.head.xcor() < -290) or (
-                snake.head.ycor() > 290 or snake.head.ycor() < -290):
+            snake.head.ycor() > 290 or snake.head.ycor() < -290
+        ):
             score.reset()
             snake.reset()
 
